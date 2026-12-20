@@ -1,0 +1,274 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model roles {
+  id Int @id @default(autoincrement())
+  name String @unique
+  back_users_role_id users[] @relation("users_role_id")
+}
+model organizations {
+  id Int @id @default(autoincrement())
+  name String @unique
+  type String
+  contact_email String
+  back_users_organization_id users[] @relation("users_organization_id")
+  back_relief_camps_organization_id relief_camps[] @relation("relief_camps_organization_id")
+  back_warehouses_organization_id warehouses[] @relation("warehouses_organization_id")
+  back_donations_organization_id donations[] @relation("donations_organization_id")
+}
+model users {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password_hash String
+  role_id Int
+  rel_role_id roles @relation("users_role_id", fields: [role_id], references: [id])
+  organization_id Int?
+  rel_organization_id organizations? @relation("users_organization_id", fields: [organization_id], references: [id])
+  back_relief_camps_manager_id relief_camps[] @relation("relief_camps_manager_id")
+  back_beneficiaries_user_id beneficiaries[] @relation("beneficiaries_user_id")
+  back_resource_requests_requester_id resource_requests[] @relation("resource_requests_requester_id")
+  back_volunteers_user_id volunteers? @relation("volunteers_user_id")
+  back_inventory_transactions_actor_id inventory_transactions[] @relation("inventory_transactions_actor_id")
+  back_audit_logs_actor_id audit_logs[] @relation("audit_logs_actor_id")
+}
+model disasters {
+  id Int @id @default(autoincrement())
+  name String @unique
+  type String
+  location String
+  latitude Float
+  longitude Float
+  start_date DateTime @db.Date
+  end_date DateTime? @db.Date
+  severity String
+  affected_population Int
+  displaced_households Int
+  status String @default("Active")
+  description String
+  back_affected_areas_disaster_id affected_areas[] @relation("affected_areas_disaster_id")
+  back_relief_camps_disaster_id relief_camps[] @relation("relief_camps_disaster_id")
+  back_resource_requests_disaster_id resource_requests[] @relation("resource_requests_disaster_id")
+}
+model affected_areas {
+  id Int @id @default(autoincrement())
+  disaster_id Int
+  rel_disaster_id disasters @relation("affected_areas_disaster_id", fields: [disaster_id], references: [id])
+  name String
+  population Int
+  @@unique([disaster_id,name])
+  back_beneficiaries_area_id beneficiaries[] @relation("beneficiaries_area_id")
+  back_resource_requests_area_id resource_requests[] @relation("resource_requests_area_id")
+}
+model relief_camps {
+  id Int @id @default(autoincrement())
+  disaster_id Int
+  rel_disaster_id disasters @relation("relief_camps_disaster_id", fields: [disaster_id], references: [id])
+  organization_id Int
+  rel_organization_id organizations @relation("relief_camps_organization_id", fields: [organization_id], references: [id])
+  manager_id Int?
+  rel_manager_id users? @relation("relief_camps_manager_id", fields: [manager_id], references: [id])
+  name String @unique
+  latitude Float
+  longitude Float
+  capacity Int
+  occupancy Int
+  status String @default("Operational")
+  back_beneficiaries_camp_id beneficiaries[] @relation("beneficiaries_camp_id")
+  back_camp_inventory_camp_id camp_inventory[] @relation("camp_inventory_camp_id")
+  back_resource_requests_camp_id resource_requests[] @relation("resource_requests_camp_id")
+}
+model beneficiaries {
+  id Int @id @default(autoincrement())
+  name String
+  household_code String
+  household_size Int
+  area_id Int
+  rel_area_id affected_areas @relation("beneficiaries_area_id", fields: [area_id], references: [id])
+  camp_id Int?
+  rel_camp_id relief_camps? @relation("beneficiaries_camp_id", fields: [camp_id], references: [id])
+  user_id Int?
+  rel_user_id users? @relation("beneficiaries_user_id", fields: [user_id], references: [id])
+  requirements String
+  @@unique([area_id,household_code])
+  back_resource_requests_beneficiary_id resource_requests[] @relation("resource_requests_beneficiary_id")
+}
+model warehouses {
+  id Int @id @default(autoincrement())
+  organization_id Int
+  rel_organization_id organizations @relation("warehouses_organization_id", fields: [organization_id], references: [id])
+  name String @unique
+  latitude Float
+  longitude Float
+  location String
+  back_inventory_warehouse_id inventory[] @relation("inventory_warehouse_id")
+  back_resource_requests_warehouse_id resource_requests[] @relation("resource_requests_warehouse_id")
+  back_distributions_warehouse_id distributions[] @relation("distributions_warehouse_id")
+  back_donations_warehouse_id donations[] @relation("donations_warehouse_id")
+}
+model resource_categories {
+  id Int @id @default(autoincrement())
+  name String @unique
+  back_resources_category_id resources[] @relation("resources_category_id")
+}
+model resources {
+  id Int @id @default(autoincrement())
+  category_id Int
+  rel_category_id resource_categories @relation("resources_category_id", fields: [category_id], references: [id])
+  name String @unique
+  unit String
+  back_inventory_resource_id inventory[] @relation("inventory_resource_id")
+  back_camp_inventory_resource_id camp_inventory[] @relation("camp_inventory_resource_id")
+  back_request_items_resource_id request_items[] @relation("request_items_resource_id")
+  back_donation_items_resource_id donation_items[] @relation("donation_items_resource_id")
+}
+model inventory {
+  id Int @id @default(autoincrement())
+  warehouse_id Int
+  rel_warehouse_id warehouses @relation("inventory_warehouse_id", fields: [warehouse_id], references: [id])
+  resource_id Int
+  rel_resource_id resources @relation("inventory_resource_id", fields: [resource_id], references: [id])
+  quantity Int @default(0)
+  min_stock Int @default(10)
+  expiry_date DateTime? @db.Date
+  @@unique([warehouse_id,resource_id])
+  back_inventory_transactions_inventory_id inventory_transactions[] @relation("inventory_transactions_inventory_id")
+}
+model camp_inventory {
+  id Int @id @default(autoincrement())
+  camp_id Int
+  rel_camp_id relief_camps @relation("camp_inventory_camp_id", fields: [camp_id], references: [id])
+  resource_id Int
+  rel_resource_id resources @relation("camp_inventory_resource_id", fields: [resource_id], references: [id])
+  quantity Int @default(0)
+  @@unique([camp_id,resource_id])
+}
+model resource_requests {
+  id Int @id @default(autoincrement())
+  disaster_id Int
+  rel_disaster_id disasters @relation("resource_requests_disaster_id", fields: [disaster_id], references: [id])
+  requester_id Int
+  rel_requester_id users @relation("resource_requests_requester_id", fields: [requester_id], references: [id])
+  area_id Int
+  rel_area_id affected_areas @relation("resource_requests_area_id", fields: [area_id], references: [id])
+  camp_id Int?
+  rel_camp_id relief_camps? @relation("resource_requests_camp_id", fields: [camp_id], references: [id])
+  beneficiary_id Int?
+  rel_beneficiary_id beneficiaries? @relation("resource_requests_beneficiary_id", fields: [beneficiary_id], references: [id])
+  warehouse_id Int?
+  rel_warehouse_id warehouses? @relation("resource_requests_warehouse_id", fields: [warehouse_id], references: [id])
+  priority String
+  beneficiary_count Int @default(1)
+  status String @default("Submitted")
+  submitted_at DateTime @default(now()) @db.Timestamptz(6)
+  completed_at DateTime? @db.Timestamptz(6)
+  back_request_items_request_id request_items[] @relation("request_items_request_id")
+  back_distributions_request_id distributions[] @relation("distributions_request_id")
+}
+model request_items {
+  id Int @id @default(autoincrement())
+  request_id Int
+  rel_request_id resource_requests @relation("request_items_request_id", fields: [request_id], references: [id])
+  resource_id Int
+  rel_resource_id resources @relation("request_items_resource_id", fields: [resource_id], references: [id])
+  quantity Int
+  @@unique([request_id,resource_id])
+  back_distribution_items_request_item_id distribution_items[] @relation("distribution_items_request_item_id")
+}
+model distributions {
+  id Int @id @default(autoincrement())
+  request_id Int
+  rel_request_id resource_requests @relation("distributions_request_id", fields: [request_id], references: [id])
+  warehouse_id Int
+  rel_warehouse_id warehouses @relation("distributions_warehouse_id", fields: [warehouse_id], references: [id])
+  operation_key String @unique
+  transportation String?
+  status String @default("Allocated")
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  delivered_at DateTime? @db.Timestamptz(6)
+  back_distribution_items_distribution_id distribution_items[] @relation("distribution_items_distribution_id")
+  back_volunteer_assignments_distribution_id volunteer_assignments[] @relation("volunteer_assignments_distribution_id")
+}
+model distribution_items {
+  id Int @id @default(autoincrement())
+  distribution_id Int
+  rel_distribution_id distributions @relation("distribution_items_distribution_id", fields: [distribution_id], references: [id])
+  request_item_id Int
+  rel_request_item_id request_items @relation("distribution_items_request_item_id", fields: [request_item_id], references: [id])
+  quantity Int
+  delivered_quantity Int @default(0)
+  @@unique([distribution_id,request_item_id])
+}
+model donors {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  back_donations_donor_id donations[] @relation("donations_donor_id")
+}
+model donations {
+  id Int @id @default(autoincrement())
+  donor_id Int
+  rel_donor_id donors @relation("donations_donor_id", fields: [donor_id], references: [id])
+  organization_id Int
+  rel_organization_id organizations @relation("donations_organization_id", fields: [organization_id], references: [id])
+  warehouse_id Int?
+  rel_warehouse_id warehouses? @relation("donations_warehouse_id", fields: [warehouse_id], references: [id])
+  type String
+  amount Decimal @default(0) @db.Decimal(14,2)
+  status String @default("Pending")
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  back_donation_items_donation_id donation_items[] @relation("donation_items_donation_id")
+}
+model donation_items {
+  id Int @id @default(autoincrement())
+  donation_id Int
+  rel_donation_id donations @relation("donation_items_donation_id", fields: [donation_id], references: [id])
+  resource_id Int
+  rel_resource_id resources @relation("donation_items_resource_id", fields: [resource_id], references: [id])
+  quantity Int
+  @@unique([donation_id,resource_id])
+}
+model volunteers {
+  id Int @id @default(autoincrement())
+  user_id Int? @unique
+  rel_user_id users? @relation("volunteers_user_id", fields: [user_id], references: [id])
+  name String
+  skills String
+  available Boolean @default(true)
+  back_volunteer_assignments_volunteer_id volunteer_assignments[] @relation("volunteer_assignments_volunteer_id")
+}
+model volunteer_assignments {
+  id Int @id @default(autoincrement())
+  volunteer_id Int
+  rel_volunteer_id volunteers @relation("volunteer_assignments_volunteer_id", fields: [volunteer_id], references: [id])
+  distribution_id Int
+  rel_distribution_id distributions @relation("volunteer_assignments_distribution_id", fields: [distribution_id], references: [id])
+  task String
+  status String @default("Assigned")
+  assigned_at DateTime @default(now()) @db.Timestamptz(6)
+  @@unique([volunteer_id,distribution_id,task])
+}
+model inventory_transactions {
+  id Int @id @default(autoincrement())
+  inventory_id Int
+  rel_inventory_id inventory @relation("inventory_transactions_inventory_id", fields: [inventory_id], references: [id])
+  delta Int
+  balance_after Int
+  reason String
+  actor_id Int?
+  rel_actor_id users? @relation("inventory_transactions_actor_id", fields: [actor_id], references: [id])
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+}
+model audit_logs {
+  id Int @id @default(autoincrement())
+  actor_id Int?
+  rel_actor_id users? @relation("audit_logs_actor_id", fields: [actor_id], references: [id])
+  action String
+  entity String
+  entity_id Int?
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+}

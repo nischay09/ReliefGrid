@@ -1,0 +1,17 @@
+digraph DFD {
+ rankdir=LR
+ node [shape=box style="rounded,filled" fillcolor="#e1f1ee"]
+ Citizen_NGO -> Validate_request -> Requests_and_items
+ Coordinator -> Review_request
+ Requests_and_items -> Review_request -> Atomic_allocation
+ Atomic_allocation -> Warehouse_inventory
+ Warehouse_inventory -> Atomic_allocation
+ Atomic_allocation -> Distribution_items
+ Warehouse_inventory -> Inventory_trigger -> Stock_ledger
+ Distribution_items -> Dispatch_and_delivery
+ Volunteer -> Dispatch_and_delivery
+ Dispatch_and_delivery -> Camp_inventory
+ Dispatch_and_delivery -> Requests_and_items
+ Atomic_allocation -> Audit_log
+ Dispatch_and_delivery -> Audit_log
+}

@@ -1,0 +1,1302 @@
+{
+  "roles": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "organizations": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      },
+      "type": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "contact_email": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "users": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "email": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      },
+      "password_hash": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "role_id": {
+        "type": "int",
+        "required": true,
+        "ref": "roles",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "organization_id": {
+        "type": "int",
+        "required": false,
+        "ref": "organizations",
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "disasters": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      },
+      "type": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": [
+          "Flood",
+          "Earthquake",
+          "Cyclone",
+          "Landslide",
+          "Wildfire",
+          "Drought",
+          "Tsunami"
+        ]
+      },
+      "location": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "latitude": {
+        "type": "double precision",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "longitude": {
+        "type": "double precision",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "start_date": {
+        "type": "date",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "end_date": {
+        "type": "date",
+        "required": false,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "severity": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": [
+          "Low",
+          "Moderate",
+          "High",
+          "Critical"
+        ]
+      },
+      "affected_population": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "displaced_households": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "status": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": "'Active'",
+        "unique": false,
+        "choices": [
+          "Active",
+          "Monitoring",
+          "Closed"
+        ]
+      },
+      "description": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "affected_areas": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "disaster_id": {
+        "type": "int",
+        "required": true,
+        "ref": "disasters",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "population": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": [
+      [
+        "disaster_id",
+        "name"
+      ]
+    ]
+  },
+  "relief_camps": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "disaster_id": {
+        "type": "int",
+        "required": true,
+        "ref": "disasters",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "organization_id": {
+        "type": "int",
+        "required": true,
+        "ref": "organizations",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "manager_id": {
+        "type": "int",
+        "required": false,
+        "ref": "users",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      },
+      "latitude": {
+        "type": "double precision",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "longitude": {
+        "type": "double precision",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "capacity": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "occupancy": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "status": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": "'Operational'",
+        "unique": false,
+        "choices": [
+          "Operational",
+          "Closed"
+        ]
+      }
+    },
+    "uniques": []
+  },
+  "beneficiaries": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "household_code": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "household_size": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "area_id": {
+        "type": "int",
+        "required": true,
+        "ref": "affected_areas",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "camp_id": {
+        "type": "int",
+        "required": false,
+        "ref": "relief_camps",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "user_id": {
+        "type": "int",
+        "required": false,
+        "ref": "users",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "requirements": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": [
+      [
+        "area_id",
+        "household_code"
+      ]
+    ]
+  },
+  "warehouses": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "organization_id": {
+        "type": "int",
+        "required": true,
+        "ref": "organizations",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      },
+      "latitude": {
+        "type": "double precision",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "longitude": {
+        "type": "double precision",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "location": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "resource_categories": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "resources": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "category_id": {
+        "type": "int",
+        "required": true,
+        "ref": "resource_categories",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      },
+      "unit": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "inventory": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "warehouse_id": {
+        "type": "int",
+        "required": true,
+        "ref": "warehouses",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "resource_id": {
+        "type": "int",
+        "required": true,
+        "ref": "resources",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "quantity": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": "0",
+        "unique": false,
+        "choices": []
+      },
+      "min_stock": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": "10",
+        "unique": false,
+        "choices": []
+      },
+      "expiry_date": {
+        "type": "date",
+        "required": false,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": [
+      [
+        "warehouse_id",
+        "resource_id"
+      ]
+    ]
+  },
+  "camp_inventory": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "camp_id": {
+        "type": "int",
+        "required": true,
+        "ref": "relief_camps",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "resource_id": {
+        "type": "int",
+        "required": true,
+        "ref": "resources",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "quantity": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": "0",
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": [
+      [
+        "camp_id",
+        "resource_id"
+      ]
+    ]
+  },
+  "resource_requests": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "disaster_id": {
+        "type": "int",
+        "required": true,
+        "ref": "disasters",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "requester_id": {
+        "type": "int",
+        "required": true,
+        "ref": "users",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "area_id": {
+        "type": "int",
+        "required": true,
+        "ref": "affected_areas",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "camp_id": {
+        "type": "int",
+        "required": false,
+        "ref": "relief_camps",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "beneficiary_id": {
+        "type": "int",
+        "required": false,
+        "ref": "beneficiaries",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "warehouse_id": {
+        "type": "int",
+        "required": false,
+        "ref": "warehouses",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "priority": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": [
+          "Low",
+          "Normal",
+          "High",
+          "Urgent"
+        ]
+      },
+      "beneficiary_count": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": "1",
+        "unique": false,
+        "choices": []
+      },
+      "status": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": "'Submitted'",
+        "unique": false,
+        "choices": [
+          "Submitted",
+          "Under Review",
+          "Approved",
+          "Allocated",
+          "Dispatched",
+          "Delivered",
+          "Rejected"
+        ]
+      },
+      "submitted_at": {
+        "type": "timestamptz",
+        "required": true,
+        "ref": null,
+        "default": "now()",
+        "unique": false,
+        "choices": []
+      },
+      "completed_at": {
+        "type": "timestamptz",
+        "required": false,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "request_items": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "request_id": {
+        "type": "int",
+        "required": true,
+        "ref": "resource_requests",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "resource_id": {
+        "type": "int",
+        "required": true,
+        "ref": "resources",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "quantity": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": [
+      [
+        "request_id",
+        "resource_id"
+      ]
+    ]
+  },
+  "distributions": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "request_id": {
+        "type": "int",
+        "required": true,
+        "ref": "resource_requests",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "warehouse_id": {
+        "type": "int",
+        "required": true,
+        "ref": "warehouses",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "operation_key": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      },
+      "transportation": {
+        "type": "text",
+        "required": false,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "status": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": "'Allocated'",
+        "unique": false,
+        "choices": [
+          "Allocated",
+          "Dispatched",
+          "Delivered"
+        ]
+      },
+      "created_at": {
+        "type": "timestamptz",
+        "required": true,
+        "ref": null,
+        "default": "now()",
+        "unique": false,
+        "choices": []
+      },
+      "delivered_at": {
+        "type": "timestamptz",
+        "required": false,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "distribution_items": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "distribution_id": {
+        "type": "int",
+        "required": true,
+        "ref": "distributions",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "request_item_id": {
+        "type": "int",
+        "required": true,
+        "ref": "request_items",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "quantity": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "delivered_quantity": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": "0",
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": [
+      [
+        "distribution_id",
+        "request_item_id"
+      ]
+    ]
+  },
+  "donors": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "email": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": true,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "donations": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "donor_id": {
+        "type": "int",
+        "required": true,
+        "ref": "donors",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "organization_id": {
+        "type": "int",
+        "required": true,
+        "ref": "organizations",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "warehouse_id": {
+        "type": "int",
+        "required": false,
+        "ref": "warehouses",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "type": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": [
+          "Monetary",
+          "Material"
+        ]
+      },
+      "amount": {
+        "type": "numeric(14,2)",
+        "required": true,
+        "ref": null,
+        "default": "0",
+        "unique": false,
+        "choices": []
+      },
+      "status": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": "'Pending'",
+        "unique": false,
+        "choices": [
+          "Pending",
+          "Verified",
+          "Rejected"
+        ]
+      },
+      "created_at": {
+        "type": "timestamptz",
+        "required": true,
+        "ref": null,
+        "default": "now()",
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "donation_items": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "donation_id": {
+        "type": "int",
+        "required": true,
+        "ref": "donations",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "resource_id": {
+        "type": "int",
+        "required": true,
+        "ref": "resources",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "quantity": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": [
+      [
+        "donation_id",
+        "resource_id"
+      ]
+    ]
+  },
+  "volunteers": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "user_id": {
+        "type": "int",
+        "required": false,
+        "ref": "users",
+        "default": null,
+        "unique": true,
+        "choices": []
+      },
+      "name": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "skills": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "available": {
+        "type": "boolean",
+        "required": true,
+        "ref": null,
+        "default": "true",
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "volunteer_assignments": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "volunteer_id": {
+        "type": "int",
+        "required": true,
+        "ref": "volunteers",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "distribution_id": {
+        "type": "int",
+        "required": true,
+        "ref": "distributions",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "task": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "status": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": "'Assigned'",
+        "unique": false,
+        "choices": [
+          "Assigned",
+          "In Progress",
+          "Completed"
+        ]
+      },
+      "assigned_at": {
+        "type": "timestamptz",
+        "required": true,
+        "ref": null,
+        "default": "now()",
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": [
+      [
+        "volunteer_id",
+        "distribution_id",
+        "task"
+      ]
+    ]
+  },
+  "inventory_transactions": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "inventory_id": {
+        "type": "int",
+        "required": true,
+        "ref": "inventory",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "delta": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "balance_after": {
+        "type": "int",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "reason": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "actor_id": {
+        "type": "int",
+        "required": false,
+        "ref": "users",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "created_at": {
+        "type": "timestamptz",
+        "required": true,
+        "ref": null,
+        "default": "now()",
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  },
+  "audit_logs": {
+    "fields": {
+      "id": {
+        "type": "serial",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "actor_id": {
+        "type": "int",
+        "required": false,
+        "ref": "users",
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "action": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "entity": {
+        "type": "text",
+        "required": true,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "entity_id": {
+        "type": "int",
+        "required": false,
+        "ref": null,
+        "default": null,
+        "unique": false,
+        "choices": []
+      },
+      "created_at": {
+        "type": "timestamptz",
+        "required": true,
+        "ref": null,
+        "default": "now()",
+        "unique": false,
+        "choices": []
+      }
+    },
+    "uniques": []
+  }
+}
